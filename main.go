@@ -13,7 +13,7 @@ type Person struct {
 
 func main() {
 	ints := []int{5, 2, 9, 1, 7}
-	sortedInts := sorting.InsertionSort(ints, func(i, j int) bool {
+	sortedInts := sorting.QuickSort(ints, func(i, j int) bool {
 		return i < j
 	})
 	fmt.Println(sortedInts)

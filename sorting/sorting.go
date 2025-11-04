@@ -69,13 +69,41 @@ func InsertionSort[T comparable](arr []T, less func(i, j T) bool) []T {
 	return sorted
 }
 
-func QuickSorting[T comparable](arr []T, less func(i, j T) bool) []T {
+func QuickSort[T comparable](arr []T, less func(i, j T) bool) []T {
 	if len(arr) <= 1 {
 		return arr
 	}
 	sorted := slices.Clone(arr)
 
+	quickSortHelper(sorted, less, 0, len(arr) - 1)
+
 	return sorted
+}
+
+func quickSortHelper[T comparable](arr []T, less func(i, j T) bool, start int, end int) {
+	if end <= start {
+		return
+	}
+
+	pivot := partition(arr, less, start, end)
+	quickSortHelper(arr, less, start, pivot -1)
+	quickSortHelper(arr, less, pivot + 1, end)
+}
+
+func partition[T comparable](arr []T, less func(i, j T) bool, start int, end int) int {
+	pivot := arr[end]
+	i := start - 1
+	
+	for j := start; j <= end; j++ {
+		if less(arr[j], pivot) {
+			i++
+			swap(arr, i, j)
+		}
+	}
+	i++
+	swap(arr, i, end)
+
+	return i
 }
 
 func swap[T comparable](arr []T, i, j int) {
