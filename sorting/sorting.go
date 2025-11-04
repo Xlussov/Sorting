@@ -75,7 +75,7 @@ func QuickSort[T comparable](arr []T, less func(i, j T) bool) []T {
 	}
 	sorted := slices.Clone(arr)
 
-	quickSortHelper(sorted, less, 0, len(arr) - 1)
+	quickSortHelper(sorted, less, 0, len(arr)-1)
 
 	return sorted
 }
@@ -86,14 +86,14 @@ func quickSortHelper[T comparable](arr []T, less func(i, j T) bool, start int, e
 	}
 
 	pivot := partition(arr, less, start, end)
-	quickSortHelper(arr, less, start, pivot -1)
-	quickSortHelper(arr, less, pivot + 1, end)
+	quickSortHelper(arr, less, start, pivot-1)
+	quickSortHelper(arr, less, pivot+1, end)
 }
 
 func partition[T comparable](arr []T, less func(i, j T) bool, start int, end int) int {
 	pivot := arr[end]
 	i := start - 1
-	
+
 	for j := start; j <= end; j++ {
 		if less(arr[j], pivot) {
 			i++
